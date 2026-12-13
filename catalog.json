@@ -1,0 +1,12 @@
+{
+  "store_name": "Decky Windows Store",
+  "target_platforms": ["Windows 10", "Windows 11"],
+  "plugins": [
+    {"id": 1, "name": "CSS Loader", "repository": "DeckThemes/SDH-CssLoader"},
+    {"id": 2, "name": "SteamGridDB", "repository": "SteamGridDB/decky-steamgriddb"},
+    {"id": 3, "name": "ProtonDB Badges", "repository": "bschelst/protondb-decky"},
+    {"id": 4, "name": "PlayTime", "repository": "0u73r-h34v3n/SDH-PlayTime"},
+    {"id": 5, "name": "TabMaster", "repository": "Tormak9970/TabMaster"},
+    {"id": 6, "name": "PlayCount", "repository": "itsOwen/playcount-decky"}
+  ]
+}

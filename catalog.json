@@ -67,6 +67,15 @@
       "asset_name": "hltb-for-deck.zip",
       "max_versions": 10,
       "image_url": "https://raw.githubusercontent.com/morwy/hltb-for-deck/v2.0.12/images/image001.png"
+    },
+    {
+      "id": 8,
+      "name": "Web Unlocker",
+      "author": "Delobo",
+      "description": "Unlock the browser in Steam",
+      "version": "1.5",
+      "download_url": "https://archive.org/download/decky-windows/WebUnlocker.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/web-unlocker.png"
     }
   ]
 }

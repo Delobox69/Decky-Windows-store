@@ -1,25 +1,34 @@
 #!/usr/bin/env python3
-"""Build a Decky custom-store plugins.json from upstream GitHub releases.
+"""Build the Decky Windows Store catalog from upstream plugin packages.
 
-Only stable GitHub releases with a ZIP asset containing plugin.json are listed.
-The newest release is first (Decky uses versions[0] for update checks).
+Release ZIPs are selected by exact filename or a per-repository regular expression.
+SteamGridDB currently has no published GitHub releases, so its upstream source is
+built using the same bundle layout as the developer's release workflow.
 """
 import hashlib
 import io
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
-import urllib.error
+import tempfile
 import urllib.request
 import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CATALOG = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
-OUTPUT = ROOT / "site" / "plugins.json"
+SITE = ROOT / "site"
+OUTPUT = SITE / "plugins.json"
+ARTIFACTS = SITE / "artifacts"
 API = "https://api.github.com"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
+VERSION_RE = re.compile(r"\d+\.\d+(?:\.\d+)?(?:[-+][0-9A-Za-z.-]+)?")
+PAGE_BASE = "https://delobox69.github.io/Decky-Windows-store"
+
 
 def request(url, binary=False):
     headers = {"User-Agent": "Decky-Windows-Store/1.0"}
@@ -28,98 +37,228 @@ def request(url, binary=False):
     if "api.github.com" in url:
         headers["Accept"] = "application/vnd.github+json"
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=90) as response:
-        return response.read() if binary else json.loads(response.read().decode("utf-8"))
+    with urllib.request.urlopen(req, timeout=120) as response:
+        data = response.read()
+    return data if binary else json.loads(data.decode("utf-8"))
 
-def sha256_asset(asset):
-    digest = asset.get("digest") or ""
-    if digest.startswith("sha256:"):
-        return digest.split(":", 1)[1]
-    data = request(asset["browser_download_url"], binary=True)
-    return hashlib.sha256(data).hexdigest()
 
-def semver_key(tag):
-    parts = re.findall(r"\d+", tag)
-    return tuple(int(x) for x in parts[:4]) if parts else (0,)
+def version_from_tag(tag):
+    match = VERSION_RE.search(str(tag or ""))
+    if not match:
+        raise ValueError(f"Cannot extract a Decky-compatible version from tag {tag!r}")
+    return match.group(0)
 
-def zip_manifest(asset_url):
-    data = request(asset_url, binary=True)
-    with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        candidates = [n for n in archive.namelist()
-                      if n.replace("\\\\", "/").split("/")[-1].lower() == "plugin.json"]
-        if not candidates:
-            raise ValueError("ZIP has no plugin.json")
-        # Prefer the shallowest plugin.json in the archive.
-        name = sorted(candidates, key=lambda n: (n.count("/"), len(n)))[0]
-        return json.loads(archive.read(name).decode("utf-8-sig"))
+
+def version_key(version):
+    match = re.match(r"^(\d+)\.(\d+)(?:\.(\d+))?(.*)$", version)
+    if not match:
+        return (0, 0, 0, "")
+    suffix = match.group(4) or ""
+    # Stable versions sort above prerelease suffixes with the same numeric parts.
+    return (int(match.group(1)), int(match.group(2)), int(match.group(3) or 0), 1 if not suffix else 0, suffix)
+
+
+def zip_manifest(data, source):
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            candidates = [
+                name for name in archive.namelist()
+                if name.replace("\\", "/").split("/")[-1].lower() == "plugin.json"
+            ]
+            if not candidates:
+                raise ValueError("package ZIP does not contain plugin.json")
+            name = min(candidates, key=lambda item: (item.count("/"), len(item)))
+            return json.loads(archive.read(name).decode("utf-8-sig"))
+    except zipfile.BadZipFile as exc:
+        raise ValueError(f"invalid ZIP package from {source}") from exc
+
+
+def select_asset(release, entry):
+    assets = [asset for asset in release.get("assets", []) if asset.get("name", "").lower().endswith(".zip")]
+    if entry.get("asset_name"):
+        assets = [asset for asset in assets if asset.get("name") == entry["asset_name"]]
+    elif entry.get("asset_regex"):
+        pattern = re.compile(entry["asset_regex"], re.IGNORECASE)
+        assets = [asset for asset in assets if pattern.fullmatch(asset.get("name", ""))]
+    if len(assets) > 1:
+        raise ValueError(
+            f"{entry['repository']} {release.get('tag_name')}: multiple ZIPs match; "
+            "set asset_name or a narrower asset_regex"
+        )
+    return assets[0] if assets else None
+
+
+def release_versions(entry):
+    repo = entry["repository"]
+    releases = request(f"{API}/repos/{repo}/releases?per_page=100")
+    stable = [
+        release for release in releases
+        if not release.get("draft") and not release.get("prerelease")
+    ]
+    stable.sort(
+        key=lambda release: (
+            version_key(version_from_tag(release.get("tag_name", ""))),
+            release.get("published_at") or ""
+        ),
+        reverse=True
+    )
+
+    versions = []
+    newest_manifest = None
+    for release in stable:
+        asset = select_asset(release, entry)
+        if asset is None:
+            continue
+        version = version_from_tag(release.get("tag_name", ""))
+        digest = (asset.get("digest") or "").removeprefix("sha256:")
+        data = None
+
+        # GitHub supplies SHA-256 digests for newer assets. Older assets often
+        # have no digest, so calculate it from the actual ZIP bytes.
+        if not digest or newest_manifest is None:
+            data = request(asset["browser_download_url"], binary=True)
+        if not digest:
+            digest = hashlib.sha256(data).hexdigest()
+        if asset.get("digest") and asset["digest"] != "sha256:" + digest:
+            raise ValueError(f"GitHub digest mismatch for {asset['browser_download_url']}")
+
+        if newest_manifest is None:
+            newest_manifest = zip_manifest(data, asset["browser_download_url"])
+
+        versions.append({
+            "name": version,
+            "hash": digest,
+            "artifact": asset["browser_download_url"],
+            "created": release.get("published_at") or release.get("created_at") or "",
+            "downloads": asset.get("download_count", 0)
+        })
+        if len(versions) >= int(entry.get("max_versions", 10)):
+            break
+
+    return versions, newest_manifest
+
+
+def copy_tree_contents(source, destination):
+    if not source.exists():
+        return
+    shutil.copytree(source, destination, dirs_exist_ok=True)
+
+
+def build_steamgriddb_from_source(entry):
+    """Reproduce SteamGridDB's own release bundle from its current main branch."""
+    repo = entry["repository"]
+    ref = entry.get("source_ref", "main")
+    with tempfile.TemporaryDirectory(prefix="decky-sgdb-") as temp:
+        checkout = Path(temp) / "upstream"
+        subprocess.run(
+            ["git", "clone", "--depth", "1", "--branch", ref,
+             f"https://github.com/{repo}.git", str(checkout)],
+            check=True
+        )
+        subprocess.run(["pnpm", "install", "--frozen-lockfile"], cwd=checkout, check=True)
+        subprocess.run(["pnpm", "build"], cwd=checkout, check=True)
+
+        manifest = json.loads((checkout / "plugin.json").read_text(encoding="utf-8"))
+        package = json.loads((checkout / "package.json").read_text(encoding="utf-8"))
+        version = str(package["version"])
+        bundle_root = Path(temp) / "bundle"
+        plugin_root = bundle_root / "DeckySteamGridDB"
+        plugin_root.mkdir(parents=True)
+
+        required_files = ["plugin.json", "package.json", "main.py", "README.md", "LICENSE"]
+        for filename in required_files:
+            source = checkout / filename
+            if not source.is_file():
+                raise FileNotFoundError(f"SteamGridDB upstream build is missing {filename}")
+            shutil.copy2(source, plugin_root / filename)
+
+        copy_tree_contents(checkout / "defaults", plugin_root / "defaults")
+        copy_tree_contents(checkout / "dist", plugin_root / "dist")
+        if not (plugin_root / "dist").is_dir() or not any((plugin_root / "dist").iterdir()):
+            raise RuntimeError("SteamGridDB frontend build did not produce dist files")
+
+        ARTIFACTS.mkdir(parents=True, exist_ok=True)
+        filename = f"SteamGridDB-{version}.zip"
+        output_zip = ARTIFACTS / filename
+        with zipfile.ZipFile(output_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+            for file in sorted(plugin_root.rglob("*")):
+                if file.is_file():
+                    archive.write(file, file.relative_to(bundle_root).as_posix())
+
+        data = output_zip.read_bytes()
+        # Inspect the exact package that will be served, not only the source manifest.
+        packaged_manifest = zip_manifest(data, str(output_zip))
+        return [{
+            "name": version,
+            "hash": hashlib.sha256(data).hexdigest(),
+            "artifact": f"{PAGE_BASE}/artifacts/{filename}",
+            "created": datetime.now(timezone.utc).isoformat(),
+            "downloads": 0
+        }], packaged_manifest
+
+
+def make_store_entry(entry, versions, manifest):
+    if not versions or not manifest:
+        raise ValueError(f"{entry['name']}: no valid installable package was produced")
+    publish = manifest.get("publish") if isinstance(manifest.get("publish"), dict) else {}
+    plugin_name = str(manifest.get("name") or entry["name"])
+    versions.sort(key=lambda version: version_key(version["name"]), reverse=True)
+    return {
+        "id": int(entry["id"]),
+        "name": plugin_name,
+        "author": str(manifest.get("author") or entry["repository"].split("/")[0]),
+        "description": str(publish.get("description") or manifest.get("description") or entry["name"]),
+        "tags": publish.get("tags") if isinstance(publish.get("tags"), list) else ["utilities"],
+        "image_url": str(publish.get("image") or ""),
+        "created": min((version["created"] for version in versions if version["created"]), default=""),
+        "updated": versions[0]["created"],
+        "downloads": sum(int(version.get("downloads", 0)) for version in versions),
+        "versions": [
+            {key: value for key, value in version.items() if key in ("name", "hash", "artifact", "created")}
+            for version in versions
+        ]
+    }
+
 
 def main():
-    result = []
+    if ARTIFACTS.exists():
+        shutil.rmtree(ARTIFACTS)
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
+
+    store = []
     errors = []
     for entry in CATALOG["plugins"]:
         repo = entry["repository"]
-        print("Checking", repo, flush=True)
-        releases = request(f"{API}/repos/{repo}/releases?per_page=100")
-        stable = [r for r in releases if not r.get("draft") and not r.get("prerelease")]
-        stable.sort(key=lambda r: (semver_key(r.get("tag_name", "")), r.get("published_at") or ""), reverse=True)
-
-        versions = []
-        plugin_manifest = None
-        for release in stable:
-            zip_assets = [a for a in release.get("assets", [])
-                          if a.get("name", "").lower().endswith(".zip")]
-            if not zip_assets:
-                continue
-            # Prefer a ZIP whose name includes the repository name; otherwise use the sole ZIP.
-            preferred = [a for a in zip_assets if repo.split("/", 1)[1].lower() in a["name"].lower()]
-            asset = (preferred or zip_assets)[0]
-            try:
-                if plugin_manifest is None:
-                    plugin_manifest = zip_manifest(asset["browser_download_url"])
-                digest = sha256_asset(asset)
-                tag = release.get("tag_name", "").lstrip("vV")
-                versions.append({
-                    "name": tag,
-                    "hash": digest,
-                    "artifact": asset["browser_download_url"],
-                    "created": release.get("published_at") or release.get("created_at") or ""
-                })
-            except Exception as exc:
-                print(f"  Skipping {release.get('tag_name')}: {exc}", flush=True)
-
-        if not versions or plugin_manifest is None:
-            errors.append(f"{entry['name']} ({repo}): no valid stable ZIP release with plugin.json")
-            continue
-
-        # Keep versions ordered newest-first and limit history to the 15 newest stable releases.
-        versions.sort(key=lambda v: semver_key(v["name"]), reverse=True)
-        versions = versions[:15]
-        publish = plugin_manifest.get("publish") or {}
-        name = plugin_manifest.get("name") or entry["name"]
-        if name != entry["name"]:
-            print(f"  Note: upstream manifest name is {name!r} (catalog label {entry['name']!r}); using manifest name.")
-        result.append({
-            "id": entry["id"],
-            "name": name,
-            "author": plugin_manifest.get("author", ""),
-            "description": publish.get("description") or plugin_manifest.get("description", ""),
-            "tags": publish.get("tags") or ["utilities"],
-            "image_url": publish.get("image") or "",
-            "created": min((v["created"] for v in versions if v["created"]), default=""),
-            "updated": versions[0]["created"],
-            "downloads": 0,
-            "versions": versions
-        })
+        print(f"Checking {entry['name']} ({repo})", flush=True)
+        try:
+            versions, manifest = release_versions(entry)
+            # SteamGridDB has no published releases at present. Build its package
+            # from upstream source using the same files and layout as its release job.
+            if not versions and entry.get("build_from_source"):
+                versions, manifest = build_steamgriddb_from_source(entry)
+            if not versions:
+                raise ValueError("no stable ZIP release matched the configured package selector")
+            store.append(make_store_entry(entry, versions, manifest))
+            print(f"  Added {store[-1]['name']} {store[-1]['versions'][0]['name']} ({len(versions)} versions)")
+        except Exception as exc:
+            errors.append(f"{entry['name']} ({repo}): {exc}")
+            print(f"  ERROR: {exc}", file=sys.stderr)
 
     if errors:
-        print("\\nBuild stopped; no incomplete catalog will be published:", file=sys.stderr)
+        print("\\nCatalog build aborted; refusing to publish an incomplete store:", file=sys.stderr)
         for error in errors:
             print(" - " + error, file=sys.stderr)
         sys.exit(1)
 
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
-    print(f"Built {len(result)} plugins into {OUTPUT}")
+    # Decky matches installed plugins by plugin.json name; duplicate names are unsafe.
+    names = [plugin["name"].casefold() for plugin in store]
+    if len(names) != len(set(names)):
+        raise ValueError("duplicate plugin names in catalog")
+
+    SITE.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(json.dumps(store, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    print(f"Built {len(store)} plugins into {OUTPUT}")
+
 
 if __name__ == "__main__":
     main()

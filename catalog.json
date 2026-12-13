@@ -59,6 +59,13 @@
       "asset_name": "PlayCount.zip",
       "max_versions": 10,
       "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer"
+    },
+    {
+      "id": 7,
+      "name": "HLTB for Deck",
+      "repository": "morwy/hltb-for-deck",
+      "asset_name": "hltb-for-deck.zip",
+      "max_versions": 10
     }
   ]
 }

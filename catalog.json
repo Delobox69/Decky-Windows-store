@@ -39,7 +39,9 @@
       "repository": "0u73r-h34v3n/SDH-PlayTime",
       "asset_name": "SDH-PlayTime.zip",
       "max_versions": 10,
-      "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer"
+      "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer",
+      "build_playtime_windows_compatible": true,
+      "source_ref": "v3.3.2"
     },
     {
       "id": 5,

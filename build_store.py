@@ -158,6 +158,76 @@ def copy_tree_contents(source, destination):
     shutil.copytree(source, destination, dirs_exist_ok=True)
 
 
+
+def build_cssloader_from_source(entry):
+    """Build CSS Loader from upstream main when its latest plugin.json is newer than releases."""
+    repo = entry["repository"]
+    ref = entry.get("source_ref", "main")
+    with tempfile.TemporaryDirectory(prefix="decky-cssloader-") as temp:
+        checkout = Path(temp) / "upstream"
+        subprocess.run(
+            ["git", "clone", "--depth", "1", "--branch", ref,
+             f"https://github.com/{repo}.git", str(checkout)],
+            check=True
+        )
+        subprocess.run(["pnpm", "install", "--frozen-lockfile"], cwd=checkout, check=True)
+        subprocess.run(["pnpm", "build"], cwd=checkout, check=True)
+
+        package = json.loads((checkout / "package.json").read_text(encoding="utf-8"))
+        version = str(package.get("version", "")).strip()
+        if not version or version_from_tag(version) != version:
+            raise ValueError(f"CSS Loader source has an invalid package version: {version!r}")
+
+        manifest_path = checkout / "plugin.json"
+        if not manifest_path.is_file():
+            raise FileNotFoundError("CSS Loader source is missing plugin.json")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+        dist = checkout / "dist"
+        if not dist.is_dir() or not any(dist.iterdir()):
+            raise RuntimeError("CSS Loader frontend build did not produce dist files")
+
+        bundle_root = Path(temp) / "bundle"
+        plugin_root = bundle_root / "SDH-CssLoader"
+        plugin_root.mkdir(parents=True)
+
+        # Decky package: plugin metadata, backend modules, runtime requirements,
+        # Windows tray assets, and the compiled frontend. Do not ship build sources.
+        for source in checkout.glob("*.py"):
+            shutil.copy2(source, plugin_root / source.name)
+        for filename in ("plugin.json", "requirements.txt", "README.md", "LICENSE"):
+            source = checkout / filename
+            if source.is_file():
+                shutil.copy2(source, plugin_root / filename)
+
+        for directory in ("assets", "dist"):
+            source = checkout / directory
+            if source.is_dir():
+                shutil.copytree(source, plugin_root / directory)
+
+        if not (plugin_root / "main.py").is_file():
+            raise RuntimeError("CSS Loader package is missing main.py")
+        if not (plugin_root / "assets" / "paint-roller-solid.png").is_file():
+            raise RuntimeError("CSS Loader package is missing its Windows tray icon")
+
+        ARTIFACTS.mkdir(parents=True, exist_ok=True)
+        filename = f"CSSLoader-{version}.zip"
+        output_zip = ARTIFACTS / filename
+        with zipfile.ZipFile(output_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+            for file in sorted(plugin_root.rglob("*")):
+                if file.is_file():
+                    archive.write(file, file.relative_to(bundle_root).as_posix())
+
+        data = output_zip.read_bytes()
+        packaged_manifest = zip_manifest(data, str(output_zip))
+        return [{
+            "name": version,
+            "hash": hashlib.sha256(data).hexdigest(),
+            "artifact": f"{PAGE_BASE}/artifacts/{filename}",
+            "created": datetime.now(timezone.utc).isoformat(),
+            "downloads": 0
+        }], packaged_manifest
+
 def build_steamgriddb_from_source(entry):
     """Reproduce SteamGridDB's own release bundle from its current main branch."""
     repo = entry["repository"]
@@ -246,6 +316,22 @@ def main():
         print(f"Checking {entry['name']} ({repo})", flush=True)
         try:
             versions, manifest = release_versions(entry)
+
+            # CSS Loader sometimes updates package.json on main before publishing
+            # a matching GitHub Release. Build that exact upstream source package,
+            # then retain older numbered GitHub releases for downgrade support.
+            if entry.get("build_cssloader_from_source"):
+                source_versions, source_manifest = build_cssloader_from_source(entry)
+                source_version = source_versions[0]["name"]
+                older_versions = [
+                    version for version in versions
+                    if version_key(version["name"]) < version_key(source_version)
+                ]
+                if not versions or version_key(source_version) > version_key(versions[0]["name"]):
+                    versions = source_versions + older_versions
+                    versions = versions[:int(entry.get("max_versions", 10))]
+                    manifest = source_manifest
+
             # SteamGridDB has no published releases at present. Build its package
             # from upstream source using the same files and layout as its release job.
             if not versions and entry.get("build_from_source"):

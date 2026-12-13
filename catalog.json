@@ -2,11 +2,55 @@
   "store_name": "Decky Windows Store",
   "target_platforms": ["Windows 10", "Windows 11"],
   "plugins": [
-    {"id": 1, "name": "CSS Loader", "repository": "DeckThemes/SDH-CssLoader"},
-    {"id": 2, "name": "SteamGridDB", "repository": "SteamGridDB/decky-steamgriddb"},
-    {"id": 3, "name": "ProtonDB Badges", "repository": "bschelst/protondb-decky"},
-    {"id": 4, "name": "PlayTime", "repository": "0u73r-h34v3n/SDH-PlayTime"},
-    {"id": 5, "name": "TabMaster", "repository": "Tormak9970/TabMaster"},
-    {"id": 6, "name": "PlayCount", "repository": "itsOwen/playcount-decky"}
+    {
+      "id": 1,
+      "name": "CSS Loader",
+      "repository": "DeckThemes/SDH-CssLoader",
+      "asset_name": "SDH-CSSLoader-Decky.zip",
+      "max_versions": 5,
+      "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer"
+    },
+    {
+      "id": 2,
+      "name": "SteamGridDB",
+      "repository": "SteamGridDB/decky-steamgriddb",
+      "asset_regex": "^DeckySteamGridDB_.*\\.zip$",
+      "max_versions": 10,
+      "build_from_source": true,
+      "source_ref": "main",
+      "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer"
+    },
+    {
+      "id": 3,
+      "name": "ProtonDB Badges",
+      "repository": "bschelst/protondb-decky",
+      "asset_name": "protondb-decky.zip",
+      "max_versions": 10,
+      "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer"
+    },
+    {
+      "id": 4,
+      "name": "PlayTime",
+      "repository": "0u73r-h34v3n/SDH-PlayTime",
+      "asset_name": "SDH-PlayTime.zip",
+      "max_versions": 10,
+      "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer"
+    },
+    {
+      "id": 5,
+      "name": "TabMaster",
+      "repository": "Tormak9970/TabMaster",
+      "asset_regex": "^TabMaster_.*\\.zip$",
+      "max_versions": 10,
+      "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer"
+    },
+    {
+      "id": 6,
+      "name": "PlayCount",
+      "repository": "itsOwen/playcount-decky",
+      "asset_name": "PlayCount.zip",
+      "max_versions": 10,
+      "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer"
+    }
   ]
 }

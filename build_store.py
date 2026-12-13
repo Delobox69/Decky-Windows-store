@@ -113,6 +113,14 @@ def release_versions(entry):
         if asset is None:
             continue
         version = version_from_tag(release.get("tag_name", ""))
+        if version is not None and entry.get("max_version") is not None:
+            if version_key(version) > version_key(str(entry["max_version"])):
+                print(
+                    f"  Skipping {version} for {repo}: above configured stable version "
+                    f"{entry['max_version']}",
+                    flush=True
+                )
+                continue
         if version is not None and entry.get("max_version_major") is not None:
             if int(version.split(".", 1)[0]) > int(entry["max_version_major"]):
                 print(

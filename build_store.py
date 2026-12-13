@@ -259,7 +259,7 @@ def main():
             print(f"  ERROR: {exc}", file=sys.stderr)
 
     if errors:
-        print("\\nCatalog build aborted; refusing to publish an incomplete store:", file=sys.stderr)
+        print("\nCatalog build aborted; refusing to publish an incomplete store:", file=sys.stderr)
         for error in errors:
             print(" - " + error, file=sys.stderr)
         sys.exit(1)
@@ -270,7 +270,7 @@ def main():
         raise ValueError("duplicate plugin names in catalog")
 
     SITE.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(store, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(store, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Built {len(store)} plugins into {OUTPUT}")
 
 

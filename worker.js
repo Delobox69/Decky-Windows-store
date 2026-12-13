@@ -73,7 +73,7 @@ export default {
       }
 
       const url = new URL(request.url);
-      const isVersions = url.pathname.replace(/\\/+$/, "").endsWith("/versions");
+      const isVersions = url.pathname.endsWith("/versions") || url.pathname.endsWith("/versions/");
       const output = isVersions ? versionsMap(plugins) : plugins;
 
       if (request.method === "HEAD") {

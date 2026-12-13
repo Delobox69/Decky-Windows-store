@@ -264,10 +264,14 @@ def build_steamgriddb_from_source(entry):
                 raise FileNotFoundError(f"SteamGridDB upstream build is missing {filename}")
             shutil.copy2(source, plugin_root / filename)
 
-        copy_tree_contents(checkout / "defaults", plugin_root / "defaults")
+        # Match the upstream release workflow: copy defaults contents directly into the plugin root.
+        # This is required for main.py to import py_modules.vdf on Windows.
+        copy_tree_contents(checkout / "defaults", plugin_root)
         copy_tree_contents(checkout / "dist", plugin_root / "dist")
-        if not (plugin_root / "dist").is_dir() or not any((plugin_root / "dist").iterdir()):
-            raise RuntimeError("SteamGridDB frontend build did not produce dist files")
+        if not (plugin_root / "dist" / "index.js").is_file():
+            raise RuntimeError("SteamGridDB frontend build did not produce dist/index.js")
+        if not (plugin_root / "py_modules" / "vdf" / "__init__.py").is_file():
+            raise RuntimeError("SteamGridDB Windows backend is missing py_modules/vdf")
 
         ARTIFACTS.mkdir(parents=True, exist_ok=True)
         filename = f"SteamGridDB-{version}.zip"

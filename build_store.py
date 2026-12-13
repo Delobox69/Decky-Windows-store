@@ -303,6 +303,90 @@ def build_steamgriddb_from_source(entry):
         }], packaged_manifest
 
 
+
+def build_playtime_windows_compatible(entry):
+    """Build PlayTime from its stable source and guard the panel against storage failures."""
+    repo = entry["repository"]
+    ref = entry.get("source_ref", "v3.3.2")
+    with tempfile.TemporaryDirectory(prefix="decky-playtime-") as temp:
+        checkout = Path(temp) / "upstream"
+        subprocess.run(
+            ["git", "clone", "--depth", "1", "--branch", ref,
+             f"https://github.com/{repo}.git", str(checkout)],
+            check=True
+        )
+
+        # If SteamClient.Storage is unavailable or rejects a read on Windows,
+        # the upstream LocatorProvider never leaves its empty loading div.
+        locator_path = checkout / "src" / "locator.tsx"
+        locator = locator_path.read_text(encoding="utf-8")
+        old = """\t\tdeps.settings.get().then((it) => {
+\t\t\tsetCurrentSettings(it);
+\t\t\tsetIsLoaded(true);
+\t\t});"""
+        new = """\t\tdeps.settings.get()
+\t\t\t.then((it) => {
+\t\t\t\tsetCurrentSettings(it);
+\t\t\t\tsetIsLoaded(true);
+\t\t\t})
+\t\t\t.catch((error: unknown) => {
+\t\t\t\tconsole.error("[PlayTime] Unable to load settings; using defaults", error);
+\t\t\t\tsetCurrentSettings(DEFAULTS);
+\t\t\t\tsetIsLoaded(true);
+\t\t\t});"""
+        if old not in locator:
+            raise RuntimeError("PlayTime LocatorProvider settings-loading code changed; refusing an unsafe patch")
+        locator_path.write_text(locator.replace(old, new, 1), encoding="utf-8")
+
+        subprocess.run(["pnpm", "install", "--frozen-lockfile"], cwd=checkout, check=True)
+        subprocess.run(["pnpm", "build"], cwd=checkout, check=True)
+
+        package = json.loads((checkout / "package.json").read_text(encoding="utf-8"))
+        version = str(package.get("version", "")).strip()
+        if not version or version_from_tag(version) != version:
+            raise ValueError(f"PlayTime source has an invalid package version: {version!r}")
+
+        plugin_root = Path(temp) / "bundle" / "SDH-PlayTime"
+        plugin_root.mkdir(parents=True)
+        for filename in ("main.py", "plugin.json", "package.json", "README.md", "LICENSE"):
+            source = checkout / filename
+            if source.is_file():
+                shutil.copy2(source, plugin_root / filename)
+
+        for directory in ("py_modules", "dist", "assets"):
+            source = checkout / directory
+            if source.is_dir():
+                shutil.copytree(source, plugin_root / directory)
+
+        for filename in ("requirements.txt",):
+            source = checkout / filename
+            if source.is_file():
+                shutil.copy2(source, plugin_root / filename)
+
+        required = ("main.py", "plugin.json", "dist/index.js", "py_modules/db/dao.py")
+        for filename in required:
+            if not (plugin_root / filename).is_file():
+                raise RuntimeError(f"PlayTime package is missing {filename}")
+
+        ARTIFACTS.mkdir(parents=True, exist_ok=True)
+        filename = f"PlayTime-{version}-windows.zip"
+        output_zip = ARTIFACTS / filename
+        bundle_root = plugin_root.parent
+        with zipfile.ZipFile(output_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+            for file in sorted(plugin_root.rglob("*")):
+                if file.is_file():
+                    archive.write(file, file.relative_to(bundle_root).as_posix())
+
+        data = output_zip.read_bytes()
+        packaged_manifest = zip_manifest(data, str(output_zip))
+        return [{
+            "name": version,
+            "hash": hashlib.sha256(data).hexdigest(),
+            "artifact": f"{PAGE_BASE}/artifacts/{filename}",
+            "created": datetime.now(timezone.utc).isoformat(),
+            "downloads": 0
+        }], packaged_manifest
+
 def make_store_entry(entry, versions, manifest):
     if not versions or not manifest:
         raise ValueError(f"{entry['name']}: no valid installable package was produced")
@@ -353,6 +437,18 @@ def main():
                     versions = source_versions + older_versions
                     versions = versions[:int(entry.get("max_versions", 10))]
                     manifest = source_manifest
+
+            # PlayTime's upstream panel can remain blank if settings storage rejects a read.
+            # Build the stable release with a defensive fallback to default settings.
+            if entry.get("build_playtime_windows_compatible"):
+                source_versions, source_manifest = build_playtime_windows_compatible(entry)
+                source_version = source_versions[0]["name"]
+                older_versions = [
+                    version for version in versions
+                    if version_key(version["name"]) < version_key(source_version)
+                ]
+                versions = (source_versions + older_versions)[:int(entry.get("max_versions", 10))]
+                manifest = source_manifest
 
             # SteamGridDB has no published releases at present. Build its package
             # from upstream source using the same files and layout as its release job.

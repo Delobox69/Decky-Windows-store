@@ -1,38 +1,37 @@
-# Decky Windows Store
+# Decky-Windows-store
 
-A curated custom store for Decky Loader on Windows 10/11.
+Tienda comunitaria independiente para Decky Loader, centrada en plugins que puedan funcionar en Windows 10/11.
 
-The initial catalog contains six community plugins that have been reported working on Windows:
+**Estado: estructura inicial en preparación.** Todavía no publiques esta dirección en Decky: primero hay que validar los seis plugins en Windows y desplegar el endpoint con CORS. GitHub Pages por sí solo no resuelve el preflight CORS que genera Decky al enviar `X-Decky-Version`.
 
-- CSS Loader — DeckThemes/SDH-CssLoader
-- SteamGridDB — SteamGridDB/decky-steamgriddb
-- ProtonDB Badges — bschelst/protondb-decky
-- PlayTime — 0u73r-h34v3n/SDH-PlayTime
-- TabMaster — Tormak9970/TabMaster
-- PlayCount — itsOwen/playcount-decky
+## Plugins previstos
 
-This is an independent community catalog, not an official Decky or Valve store. Windows compatibility can change with updates; test plugins individually and consult each upstream repository for issues.
+- CSS Loader — [DeckThemes/SDH-CssLoader](https://github.com/DeckThemes/SDH-CssLoader)
+- SteamGridDB — [SteamGridDB/decky-steamgriddb](https://github.com/SteamGridDB/decky-steamgriddb)
+- ProtonDB Badges — [bschelst/protondb-decky](https://github.com/bschelst/protondb-decky)
+- PlayTime — [0u73r-h34v3n/SDH-PlayTime](https://github.com/0u73r-h34v3n/SDH-PlayTime)
+- TabMaster — [Tormak9970/TabMaster](https://github.com/Tormak9970/TabMaster)
+- PlayCount — [itsOwen/playcount-decky](https://github.com/itsOwen/playcount-decky)
 
-## Publish the store
+La inclusión en esta lista no constituye una certificación de compatibilidad con Windows. Cada plugin debe superar la comprobación de su paquete, dependencias y funcionamiento en Windows antes de aparecer como instalable.
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **GitHub Actions** as the source.
-3. Run the **Build and publish store** workflow from the Actions tab, or wait for the scheduled run.
-4. The custom store URL will be:
+## Cómo se publicará
 
-   `https://delobox69.github.io/Decky-Windows-store/store/`
+1. GitHub Actions ejecutará `build_store.py` cada hora y generará `site/plugins.json` con los ZIP publicados por los desarrolladores.
+2. GitHub Pages alojará ese JSON.
+3. `worker.js` se desplegará como Cloudflare Worker para responder a las solicitudes CORS de Decky y exponer el endpoint de actualizaciones `/versions`.
+4. Cuando el Worker esté desplegado y probado, se añadirá aquí la URL definitiva para configurar en Decky.
 
-5. In Decky Loader, open **Settings → General → Store channel**, choose **Custom**, and paste that URL.
+No se ha creado ni desplegado todavía ningún Worker de Cloudflare; por tanto, no existe aún una URL de tienda operativa.
 
-The workflow checks upstream GitHub releases hourly and publishes stable ZIP releases that include a GitHub SHA-256 digest. Decky uses the `versions` endpoint to check for updates. The store does not re-host third-party plugin ZIPs; downloads come directly from each original GitHub release.
+## Añadir plugins propios
 
-## Add your own plugins later
+Añade una entrada a `catalog.json` con el identificador, nombre visible y repositorio GitHub. El generador necesita una publicación estable con un ZIP instalable que incluya `plugin.json`. Si el repositorio publica varios ZIP, habrá que definir un filtro de nombre de activo para seleccionar el correcto.
 
-Add another entry to `catalog.json` with its GitHub repository and display name. The repository must publish a Decky-compatible ZIP release with a SHA-256 digest. If its release contains multiple ZIPs, set `asset_include` to a distinctive filename fragment. Then commit the change; the workflow rebuilds the catalog.
+## Seguridad y mantenimiento
 
-## Important
-
-- Only stable releases are listed; prereleases and drafts are excluded.
-- Releases without a published SHA-256 digest are not offered.
-- Plugins are maintained by their original authors. This store does not modify their code or guarantee future Windows compatibility.
-- Switching Decky to a Custom store changes the store source; switch back to Default to return to the official catalog.
+- Solo se deben ofrecer versiones estables, no borradores ni prereleases.
+- Cada ZIP publicado en el catálogo debe tener un SHA-256 calculado o publicado por GitHub.
+- Los ZIP se descargan desde el repositorio original del desarrollador; esta tienda no modifica el código.
+- Los plugins pueden requerir dependencias o APIs exclusivas de SteamOS/Linux. No se anunciará compatibilidad Windows sin pruebas.
+- Esta tienda no está afiliada a Valve ni al equipo de Decky Loader.

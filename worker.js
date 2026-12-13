@@ -74,7 +74,50 @@ export default {
 
       const url = new URL(request.url);
       const isVersions = url.pathname.endsWith("/versions") || url.pathname.endsWith("/versions/");
-      const output = isVersions ? versionsMap(plugins) : plugins;
+      let output;
+
+      if (isVersions) {
+        output = versionsMap(plugins);
+      } else {
+        // Decky's store UI requests sorting through sort_by and sort_direction.
+        // Apply it here because the catalog JSON is otherwise returned in build order.
+        const sortBy = (url.searchParams.get("sort_by") || "name").toLowerCase();
+        const direction = (url.searchParams.get("sort_direction") || "asc").toLowerCase();
+        const descending = direction === "desc";
+
+        output = [...plugins];
+
+        if (sortBy === "name") {
+          output.sort((a, b) => {
+            const result = String(a.name || "").localeCompare(
+              String(b.name || ""),
+              undefined,
+              { sensitivity: "base", numeric: true }
+            );
+            return descending ? -result : result;
+          });
+        } else if (sortBy === "downloads") {
+          output.sort((a, b) => {
+            const result = (Number(a.downloads) || 0) - (Number(b.downloads) || 0);
+            if (result !== 0) return descending ? -result : result;
+            return String(a.name || "").localeCompare(String(b.name || ""), undefined, {
+              sensitivity: "base",
+              numeric: true
+            });
+          });
+        } else if (sortBy === "date") {
+          output.sort((a, b) => {
+            const result = String(a.updated || a.created || "").localeCompare(
+              String(b.updated || b.created || "")
+            );
+            if (result !== 0) return descending ? -result : result;
+            return String(a.name || "").localeCompare(String(b.name || ""), undefined, {
+              sensitivity: "base",
+              numeric: true
+            });
+          });
+        }
+      }
 
       if (request.method === "HEAD") {
         return new Response(null, {

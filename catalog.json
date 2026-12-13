@@ -65,7 +65,8 @@
       "name": "HLTB for Deck",
       "repository": "morwy/hltb-for-deck",
       "asset_name": "hltb-for-deck.zip",
-      "max_versions": 10
+      "max_versions": 10,
+      "image_url": "https://raw.githubusercontent.com/morwy/hltb-for-deck/v2.0.12/images/image001.png"
     }
   ]
 }

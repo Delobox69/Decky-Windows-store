@@ -47,8 +47,7 @@
       "repository": "Tormak9970/TabMaster",
       "asset_regex": "^TabMaster_.*\\.zip$",
       "max_versions": 10,
-      "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer",
-      "max_version_major": 2
+      "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer"
     },
     {
       "id": 6,

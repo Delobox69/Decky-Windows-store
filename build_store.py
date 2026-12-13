@@ -401,7 +401,7 @@ def make_store_entry(entry, versions, manifest):
         "author": str(manifest.get("author") or entry["repository"].split("/")[0]),
         "description": str(publish.get("description") or manifest.get("description") or entry["name"]),
         "tags": publish.get("tags") if isinstance(publish.get("tags"), list) else ["utilities"],
-        "image_url": str(publish.get("image") or ""),
+        "image_url": str(entry.get("image_url") or publish.get("image") or ""),
         "created": min((version["created"] for version in versions if version["created"]), default=""),
         "updated": versions[0]["created"],
         "downloads": sum(int(version.get("downloads", 0)) for version in versions),

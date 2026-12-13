@@ -397,10 +397,15 @@ def direct_download_version(entry):
         raise ValueError("direct download entries require download_url and version")
     data = request(url, binary=True)
     manifest = zip_manifest(data, url)
+    safe_version = re.sub(r"[^0-9A-Za-z._-]+", "-", version).strip("-") or "latest"
+    filename = f"{int(entry['id'])}-{safe_version}.zip"
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
+    (ARTIFACTS / filename).write_bytes(data)
+    hosted_artifact = f"{PAGE_BASE}/artifacts/{filename}"
     return [{
         "name": version,
         "hash": hashlib.sha256(data).hexdigest(),
-        "artifact": url,
+        "artifact": hosted_artifact,
         "created": str(entry.get("created") or ""),
         "downloads": int(entry.get("downloads", 0))
     }], manifest

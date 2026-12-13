@@ -1,6 +1,9 @@
 {
   "store_name": "Decky Windows Store",
-  "target_platforms": ["Windows 10", "Windows 11"],
+  "target_platforms": [
+    "Windows 10",
+    "Windows 11"
+  ],
   "plugins": [
     {
       "id": 1,
@@ -8,7 +11,9 @@
       "repository": "DeckThemes/SDH-CssLoader",
       "asset_name": "SDH-CSSLoader-Decky.zip",
       "max_versions": 5,
-      "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer"
+      "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer",
+      "build_cssloader_from_source": true,
+      "source_ref": "main"
     },
     {
       "id": 2,

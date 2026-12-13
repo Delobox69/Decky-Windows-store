@@ -43,10 +43,13 @@ def request(url, binary=False):
 
 
 def version_from_tag(tag):
+    """Return a semantic version from a release tag, or None for moving aliases.
+
+    Some upstream projects publish historical aliases such as 'latest'. Those
+    tags are not valid Decky versions and must not abort the whole catalog.
+    """
     match = VERSION_RE.search(str(tag or ""))
-    if not match:
-        raise ValueError(f"Cannot extract a Decky-compatible version from tag {tag!r}")
-    return match.group(0)
+    return match.group(0) if match else None
 
 
 def version_key(version):
@@ -97,7 +100,7 @@ def release_versions(entry):
     ]
     stable.sort(
         key=lambda release: (
-            version_key(version_from_tag(release.get("tag_name", ""))),
+            version_key(version_from_tag(release.get("tag_name", "")) or "0.0.0"),
             release.get("published_at") or ""
         ),
         reverse=True
@@ -110,6 +113,17 @@ def release_versions(entry):
         if asset is None:
             continue
         version = version_from_tag(release.get("tag_name", ""))
+        if version is None:
+            # Ignore non-version tags such as PlayCount's old 'latest' alias.
+            # A proper numbered release (for example playcount-decky-v1.7)
+            # is listed separately and remains the update target.
+            print(
+                f"  Skipping non-versioned release tag {release.get('tag_name')!r} "
+                f"for {repo}",
+                flush=True
+            )
+            continue
+
         digest = (asset.get("digest") or "").removeprefix("sha256:")
         data = None
 

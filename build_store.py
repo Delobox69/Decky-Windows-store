@@ -389,17 +389,33 @@ def build_playtime_windows_compatible(entry):
             "downloads": 0
         }], packaged_manifest
 
+def direct_download_version(entry):
+    """Create a store version from a user-supplied direct ZIP URL."""
+    url = str(entry.get("download_url") or "").strip()
+    version = str(entry.get("version") or "").strip()
+    if not url or not version:
+        raise ValueError("direct download entries require download_url and version")
+    data = request(url, binary=True)
+    manifest = zip_manifest(data, url)
+    return [{
+        "name": version,
+        "hash": hashlib.sha256(data).hexdigest(),
+        "artifact": url,
+        "created": str(entry.get("created") or ""),
+        "downloads": int(entry.get("downloads", 0))
+    }], manifest
+
 def make_store_entry(entry, versions, manifest):
     if not versions or not manifest:
         raise ValueError(f"{entry['name']}: no valid installable package was produced")
     publish = manifest.get("publish") if isinstance(manifest.get("publish"), dict) else {}
-    plugin_name = str(manifest.get("name") or entry["name"])
+    plugin_name = str(entry.get("name") or manifest.get("name") or "Unnamed plugin")
     versions.sort(key=lambda version: version_key(version["name"]), reverse=True)
     return {
         "id": int(entry["id"]),
         "name": plugin_name,
-        "author": str(manifest.get("author") or entry["repository"].split("/")[0]),
-        "description": str(publish.get("description") or manifest.get("description") or entry["name"]),
+        "author": str(entry.get("author") or manifest.get("author") or entry.get("repository", "").split("/")[0] or "Unknown"),
+        "description": str(entry.get("description") or publish.get("description") or manifest.get("description") or entry.get("name", "Plugin")),
         "tags": publish.get("tags") if isinstance(publish.get("tags"), list) else ["utilities"],
         "image_url": str(entry.get("image_url") or publish.get("image") or ""),
         "created": min((version["created"] for version in versions if version["created"]), default=""),
@@ -420,10 +436,15 @@ def main():
     store = []
     errors = []
     for entry in CATALOG["plugins"]:
-        repo = entry["repository"]
+        repo = entry.get("repository", "direct URL")
         print(f"Checking {entry['name']} ({repo})", flush=True)
         try:
-            versions, manifest = release_versions(entry)
+            if entry.get("download_url"):
+                versions, manifest = direct_download_version(entry)
+            else:
+                if not entry.get("repository"):
+                    raise ValueError("entry requires repository or download_url")
+                versions, manifest = release_versions(entry)
 
             # CSS Loader sometimes updates package.json on main before publishing
             # a matching GitHub Release. Build that exact upstream source package,

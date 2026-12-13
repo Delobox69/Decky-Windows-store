@@ -186,11 +186,8 @@ def build_cssloader_from_source(entry):
              f"https://github.com/{repo}.git", str(checkout)],
             check=True
         )
-        # PlayTime's v3.3.2 lockfile uses a newer pnpm format than the store's
-        # legacy pnpm 8 setup for SteamGridDB.
-        pnpm = ["npx", "--yes", "pnpm@12.29.0"]
-        subprocess.run(pnpm + ["install", "--frozen-lockfile"], cwd=checkout, check=True)
-        subprocess.run(pnpm + ["build"], cwd=checkout, check=True)
+        subprocess.run(["pnpm", "install", "--frozen-lockfile"], cwd=checkout, check=True)
+        subprocess.run(["pnpm", "build"], cwd=checkout, check=True)
 
         package = json.loads((checkout / "package.json").read_text(encoding="utf-8"))
         version = str(package.get("version", "")).strip()
@@ -341,8 +338,10 @@ def build_playtime_windows_compatible(entry):
             raise RuntimeError("PlayTime LocatorProvider settings-loading code changed; refusing an unsafe patch")
         locator_path.write_text(locator.replace(old, new, 1), encoding="utf-8")
 
-        subprocess.run(["pnpm", "install", "--frozen-lockfile"], cwd=checkout, check=True)
-        subprocess.run(["pnpm", "build"], cwd=checkout, check=True)
+        # PlayTime v3.3.2 uses a lockfile format newer than the store's pnpm 8.
+        pnpm = ["npx", "--yes", "pnpm@12.29.0"]
+        subprocess.run(pnpm + ["install", "--frozen-lockfile"], cwd=checkout, check=True)
+        subprocess.run(pnpm + ["build"], cwd=checkout, check=True)
 
         package = json.loads((checkout / "package.json").read_text(encoding="utf-8"))
         version = str(package.get("version", "")).strip()

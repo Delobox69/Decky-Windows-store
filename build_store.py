@@ -207,24 +207,26 @@ def build_cssloader_from_source(entry):
         plugin_root = bundle_root / "SDH-CssLoader"
         plugin_root.mkdir(parents=True)
 
-        # Decky package: plugin metadata, backend modules, runtime requirements,
-        # Windows tray assets, and the compiled frontend. Do not ship build sources.
-        for source in checkout.glob("*.py"):
-            shutil.copy2(source, plugin_root / source.name)
-        for filename in ("plugin.json", "requirements.txt", "README.md", "LICENSE"):
+        # Reproduce the upstream Decky release workflow exactly:
+        # copy every top-level Python and JSON file, LICENSE, README.md and dist/.
+        # In particular, package.json is part of the official installable ZIP.
+        for pattern in ("*.py", "*.json"):
+            for source in checkout.glob(pattern):
+                shutil.copy2(source, plugin_root / source.name)
+
+        for filename in ("README.md", "LICENSE"):
             source = checkout / filename
             if source.is_file():
                 shutil.copy2(source, plugin_root / filename)
 
-        for directory in ("assets", "dist"):
-            source = checkout / directory
-            if source.is_dir():
-                shutil.copytree(source, plugin_root / directory)
+        source_dist = checkout / "dist"
+        if not source_dist.is_dir() or not any(source_dist.iterdir()):
+            raise RuntimeError("CSS Loader frontend build did not produce dist files")
+        shutil.copytree(source_dist, plugin_root / "dist")
 
-        if not (plugin_root / "main.py").is_file():
-            raise RuntimeError("CSS Loader package is missing main.py")
-        if not (plugin_root / "assets" / "paint-roller-solid.png").is_file():
-            raise RuntimeError("CSS Loader package is missing its Windows tray icon")
+        for required in ("main.py", "plugin.json", "package.json", "dist/index.js"):
+            if not (plugin_root / required).is_file():
+                raise RuntimeError(f"CSS Loader package is missing {required}")
 
         ARTIFACTS.mkdir(parents=True, exist_ok=True)
         filename = f"CSSLoader-{version}.zip"

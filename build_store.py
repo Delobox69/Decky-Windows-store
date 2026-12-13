@@ -113,6 +113,14 @@ def release_versions(entry):
         if asset is None:
             continue
         version = version_from_tag(release.get("tag_name", ""))
+        if version is not None and entry.get("max_version_major") is not None:
+            if int(version.split(".", 1)[0]) > int(entry["max_version_major"]):
+                print(
+                    f"  Skipping {version} for {repo}: above configured stable major "
+                    f"{entry['max_version_major']}",
+                    flush=True
+                )
+                continue
         if version is None:
             # Ignore non-version tags such as PlayCount's old 'latest' alias.
             # A proper numbered release (for example playcount-decky-v1.7)

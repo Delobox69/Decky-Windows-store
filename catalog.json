@@ -76,6 +76,15 @@
       "version": "1.1.0",
       "download_url": "https://archive.org/download/decky-windows/WebUnlocker.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/web-unlocker.png"
+    },
+    {
+      "id": 9,
+      "name": "GameInfo",
+      "author": "DELOBO",
+      "description": "Game profile page with skins after a few seconds",
+      "version": "0.24.0",
+      "download_url": "https://archive.org/download/decky-windows/GameInfo-v30.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/GAMEINFO.png"
     }
   ]
 }

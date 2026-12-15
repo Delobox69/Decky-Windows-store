@@ -103,6 +103,15 @@
       "version": "0.2.0",
       "download_url": "https://archive.org/download/decky-windows/AugmentedSteamBPM-0.2.0.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/augmentedsteam.png"
+    },
+    {
+      "id": 12,
+      "name": "StoresCore",
+      "author": "Delobo",
+      "description": "Detects Epic Games, EA app, GOG Galaxy, and Ubisoft Connect; closes stores when games finish, and detects Abort Game from Steam Big Picture..",
+      "version": "0.1.22",
+      "download_url": "https://archive.org/download/decky-windows/StoresCore-v0.1.22.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/STORECORES.png"
     }
   ]
 }

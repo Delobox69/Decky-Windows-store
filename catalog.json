@@ -86,7 +86,7 @@
       "download_url": "https://archive.org/download/decky-windows/GameInfo-v30.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/GAMEINFO.png"
     },
-        {
+    {
       "id": 10,
       "name": "winconfig",
       "author": "DELOBO",
@@ -94,6 +94,15 @@
       "version": "0.17.0",
       "download_url": "https://archive.org/download/decky-windows/WinConfig-0.17.1.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/Winconfig.png"
+    },
+    {
+      "id": 11,
+      "name": "Augmented Steam BPM",
+      "author": "Delobo",
+      "description": "Displays Augmented Steam information—such as player counts, HowLongToBeat data, ratings, prices, DLC, and more—within the Steam store (Big Picture mode).",
+      "version": "0.2.0",
+      "download_url": "https://archive.org/download/decky-windows/AugmentedSteamBPM-0.2.0.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/augmentedsteam.png"
     }
   ]
 }

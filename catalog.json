@@ -108,10 +108,19 @@
       "id": 12,
       "name": "StoresCore",
       "author": "Delobo",
-      "description": "Detects Epic Games, EA app, GOG Galaxy, and Ubisoft Connect; closes stores when games finish, and detects Abort Game from Steam Big Picture..",
+      "description": "Detects Epic Games, EA app, GOG Galaxy, and Ubisoft Connect; closes stores when games finish, and detects Abort Game from Steam Big Picture.",
       "version": "0.1.22",
       "download_url": "https://archive.org/download/decky-windows/StoresCore-v0.1.22.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/STORECORES.png"
+    },
+    {
+      "id": 13,
+      "name": "Game Launch Transition",
+      "author": "Delobo",
+      "description": "Animated transition when launching games (Steam and non-Steam), featuring a configurable message, background, and game logo.",
+      "version": "1.3.1",
+      "download_url": "https://archive.org/download/decky-windows/GameLaunchTransition-1.3.1.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/GameLaunchTransition.png"
     }
   ]
 }

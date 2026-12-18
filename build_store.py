@@ -152,10 +152,15 @@ def release_versions(entry):
         package_manifest = zip_manifest(data, asset["browser_download_url"])
         package_version = str(package_manifest.get("version") or "").strip()
         if not package_version or version_from_tag(package_version) != package_version:
-            raise ValueError(
-                f"{asset['browser_download_url']}: plugin.json has an invalid version "
-                f"{package_version!r}"
+            # Some upstream plugin packages omit version from plugin.json.
+            # Use the numbered release tag so the store still publishes a
+            # version that matches the upstream release.
+            print(
+                f"  WARNING: {asset['browser_download_url']} has no valid plugin.json "
+                f"version; using release tag {version}",
+                flush=True
             )
+            package_version = version
         if newest_manifest is None:
             newest_manifest = package_manifest
 

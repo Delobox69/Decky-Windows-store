@@ -140,23 +140,38 @@ def release_versions(entry):
             )
             continue
 
-        digest = (asset.get("digest") or "").removeprefix("sha256:")
-        data = None
-
-        # GitHub supplies SHA-256 digests for newer assets. Older assets often
-        # have no digest, so calculate it from the actual ZIP bytes.
-        if not digest or newest_manifest is None:
-            data = request(asset["browser_download_url"], binary=True)
-        if not digest:
-            digest = hashlib.sha256(data).hexdigest()
-        if asset.get("digest") and asset["digest"] != "sha256:" + digest:
+        # Decky compares the installed version with versions[].name using an
+        # exact string match. The plugin.json inside the ZIP is authoritative;
+        # release tags are not guaranteed to use the same version string.
+        data = request(asset["browser_download_url"], binary=True)
+        digest = hashlib.sha256(data).hexdigest()
+        expected_digest = (asset.get("digest") or "").removeprefix("sha256:")
+        if expected_digest and expected_digest != digest:
             raise ValueError(f"GitHub digest mismatch for {asset['browser_download_url']}")
 
+        package_manifest = zip_manifest(data, asset["browser_download_url"])
+        package_version = str(package_manifest.get("version") or "").strip()
+        if not package_version or version_from_tag(package_version) != package_version:
+            raise ValueError(
+                f"{asset['browser_download_url']}: plugin.json has an invalid version "
+                f"{package_version!r}"
+            )
         if newest_manifest is None:
-            newest_manifest = zip_manifest(data, asset["browser_download_url"])
+            newest_manifest = package_manifest
+
+        if any(item["name"] == package_version for item in versions):
+            print(f"  Skipping duplicate package version {package_version} for {repo}", flush=True)
+            continue
+
+        if package_version != version:
+            print(
+                f"  Using plugin.json version {package_version} instead of release tag {version} "
+                f"for {repo}",
+                flush=True
+            )
 
         versions.append({
-            "name": version,
+            "name": package_version,
             "hash": digest,
             "artifact": asset["browser_download_url"],
             "created": release.get("published_at") or release.get("created_at") or "",
@@ -403,6 +418,18 @@ def direct_download_version(entry):
         raise ValueError("direct download entries require download_url and version")
     data = request(url, binary=True)
     manifest = zip_manifest(data, url)
+    # The version installed by Decky comes from plugin.json, not catalog.json.
+    # Publish that exact value so Decky can identify the installed version.
+    package_version = str(manifest.get("version") or "").strip()
+    if not package_version or version_from_tag(package_version) != package_version:
+        raise ValueError(f"{url}: plugin.json has an invalid version {package_version!r}")
+    if package_version != version:
+        print(
+            f"  Correcting catalog version {version!r} to plugin.json version "
+            f"{package_version!r} for {entry['name']}",
+            flush=True
+        )
+    version = package_version
     safe_version = re.sub(r"[^0-9A-Za-z._-]+", "-", version).strip("-") or "latest"
     filename = f"{int(entry['id'])}-{safe_version}.zip"
     ARTIFACTS.mkdir(parents=True, exist_ok=True)

@@ -422,7 +422,14 @@ def direct_download_version(entry):
     # Publish that exact value so Decky can identify the installed version.
     package_version = str(manifest.get("version") or "").strip()
     if not package_version or version_from_tag(package_version) != package_version:
-        raise ValueError(f"{url}: plugin.json has an invalid version {package_version!r}")
+        # User-hosted packages may not expose a version in plugin.json.
+        # Keep the explicitly maintained catalog version as a safe fallback.
+        print(
+            f"  WARNING: {url} has no valid plugin.json version; "
+            f"using catalog version {version}",
+            flush=True
+        )
+        package_version = version
     if package_version != version:
         print(
             f"  Correcting catalog version {version!r} to plugin.json version "

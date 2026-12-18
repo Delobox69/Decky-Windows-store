@@ -21,8 +21,7 @@
       "repository": "SteamGridDB/decky-steamgriddb",
       "asset_regex": "^DeckySteamGridDB_.*\\.zip$",
       "max_versions": 10,
-      "build_from_source": true,
-      "source_ref": "main",
+      "build_from_source": false,
       "windows_evidence": "https://github.com/sharkusmanch/decky-windows-installer"
     },
     {

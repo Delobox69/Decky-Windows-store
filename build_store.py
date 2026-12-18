@@ -76,6 +76,28 @@ def zip_manifest(data, source):
         raise ValueError(f"invalid ZIP package from {source}") from exc
 
 
+def zip_package_version(data, source):
+    """Read the exact installed plugin version from package.json inside a ZIP."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            candidates = [
+                name for name in archive.namelist()
+                if name.replace("\\\\", "/").split("/")[-1].lower() == "package.json"
+            ]
+            if not candidates:
+                return None
+            # Prefer package.json at the same directory depth as the plugin manifest.
+            name = min(candidates, key=lambda item: (item.count("/"), len(item)))
+            package = json.loads(archive.read(name).decode("utf-8-sig"))
+            version = str(package.get("version") or "").strip()
+            if version and version_from_tag(version) == version:
+                return version
+            print(f"  WARNING: {source} has no valid package.json version", flush=True)
+            return None
+    except (zipfile.BadZipFile, json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise ValueError(f"could not read package.json from {source}: {exc}") from exc
+
+
 def select_asset(release, entry):
     assets = [asset for asset in release.get("assets", []) if asset.get("name", "").lower().endswith(".zip")]
     if entry.get("asset_name"):
@@ -150,16 +172,10 @@ def release_versions(entry):
             raise ValueError(f"GitHub digest mismatch for {asset['browser_download_url']}")
 
         package_manifest = zip_manifest(data, asset["browser_download_url"])
-        package_version = str(package_manifest.get("version") or "").strip()
-        if not package_version or version_from_tag(package_version) != package_version:
-            # Some upstream plugin packages omit version from plugin.json.
-            # Use the numbered release tag so the store still publishes a
-            # version that matches the upstream release.
-            print(
-                f"  WARNING: {asset['browser_download_url']} has no valid plugin.json "
-                f"version; using release tag {version}",
-                flush=True
-            )
+        # Decky reads the installed version from package.json, not plugin.json.
+        # Publish that exact string so its installed-version lookup succeeds.
+        package_version = zip_package_version(data, asset["browser_download_url"])
+        if not package_version:
             package_version = version
         if newest_manifest is None:
             newest_manifest = package_manifest
@@ -423,14 +439,12 @@ def direct_download_version(entry):
         raise ValueError("direct download entries require download_url and version")
     data = request(url, binary=True)
     manifest = zip_manifest(data, url)
-    # The version installed by Decky comes from plugin.json, not catalog.json.
-    # Publish that exact value so Decky can identify the installed version.
-    package_version = str(manifest.get("version") or "").strip()
-    if not package_version or version_from_tag(package_version) != package_version:
-        # User-hosted packages may not expose a version in plugin.json.
+    # Use the exact version Decky installs from package.json.
+    package_version = zip_package_version(data, url)
+    if not package_version:
         # Keep the explicitly maintained catalog version as a safe fallback.
         print(
-            f"  WARNING: {url} has no valid plugin.json version; "
+            f"  WARNING: {url} has no valid package.json version; "
             f"using catalog version {version}",
             flush=True
         )

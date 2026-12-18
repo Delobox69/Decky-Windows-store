@@ -431,43 +431,57 @@ def build_playtime_windows_compatible(entry):
         }], packaged_manifest
 
 
-def direct_download_version(entry):
-    """Create a store version from a user-supplied direct ZIP URL."""
-    url = str(entry.get("download_url") or "").strip()
-    version = str(entry.get("version") or "").strip()
-    if not url or not version:
-        raise ValueError("direct download entries require download_url and version")
-    data = request(url, binary=True)
-    manifest = zip_manifest(data, url)
-    # Use the exact version Decky installs from package.json.
-    package_version = zip_package_version(data, url)
-    if not package_version:
-        # Keep the explicitly maintained catalog version as a safe fallback.
-        print(
-            f"  WARNING: {url} has no valid package.json version; "
-            f"using catalog version {version}",
-            flush=True
-        )
-        package_version = version
-    if package_version != version:
-        print(
-            f"  Correcting catalog version {version!r} to plugin.json version "
-            f"{package_version!r} for {entry['name']}",
-            flush=True
-        )
-    version = package_version
-    safe_version = re.sub(r"[^0-9A-Za-z._-]+", "-", version).strip("-") or "latest"
-    filename = f"{int(entry['id'])}-{safe_version}.zip"
-    ARTIFACTS.mkdir(parents=True, exist_ok=True)
-    (ARTIFACTS / filename).write_bytes(data)
-    hosted_artifact = f"{PAGE_BASE}/artifacts/{filename}"
-    return [{
-        "name": version,
-        "hash": hashlib.sha256(data).hexdigest(),
-        "artifact": hosted_artifact,
-        "created": str(entry.get("created") or ""),
-        "downloads": int(entry.get("downloads", 0))
-    }], manifest
+def direct_download_versions(entry):
+    """Build one or more store versions from user-supplied direct ZIP URLs."""
+    configured = entry.get("download_versions")
+    if configured is None:
+        configured = [{
+            "version": entry.get("version"),
+            "download_url": entry.get("download_url"),
+            "created": entry.get("created", ""),
+            "downloads": entry.get("downloads", 0),
+        }]
+    if not isinstance(configured, list) or not configured:
+        raise ValueError("download_versions must be a non-empty list")
+
+    versions = []
+    manifests = {}
+    for item in configured:
+        if not isinstance(item, dict):
+            raise ValueError("each download_versions item must be an object")
+        url = str(item.get("download_url") or "").strip()
+        declared_version = str(item.get("version") or "").strip()
+        if not url or not declared_version:
+            raise ValueError("each direct download version requires version and download_url")
+
+        data = request(url, binary=True)
+        manifest = zip_manifest(data, url)
+        package_version = zip_package_version(data, url)
+        if not package_version:
+            raise ValueError(f"{url} has no valid package.json version")
+        if package_version != declared_version:
+            raise ValueError(
+                f"{entry['name']}: declared version {declared_version!r} "
+                f"does not match package.json version {package_version!r} in {url}"
+            )
+        if any(version["name"] == package_version for version in versions):
+            raise ValueError(f"{entry['name']}: duplicate package version {package_version}")
+
+        safe_version = re.sub(r"[^0-9A-Za-z._-]+", "-", package_version).strip("-") or "latest"
+        filename = f"{int(entry['id'])}-{safe_version}.zip"
+        ARTIFACTS.mkdir(parents=True, exist_ok=True)
+        (ARTIFACTS / filename).write_bytes(data)
+        versions.append({
+            "name": package_version,
+            "hash": hashlib.sha256(data).hexdigest(),
+            "artifact": f"{PAGE_BASE}/artifacts/{filename}",
+            "created": str(item.get("created") or ""),
+            "downloads": int(item.get("downloads", 0)),
+        })
+        manifests[package_version] = manifest
+
+    versions.sort(key=lambda version: version_key(version["name"]), reverse=True)
+    return versions, manifests[versions[0]["name"]]
 
 
 def make_store_entry(entry, versions, manifest):

@@ -519,7 +519,7 @@ def main():
         print(f"Checking {entry['name']} ({repo})", flush=True)
         try:
             if entry.get("download_url"):
-                versions, manifest = direct_download_version(entry)
+                versions, manifest = direct_download_versions(entry)
             else:
                 if not entry.get("repository"):
                     raise ValueError("entry requires repository or download_url")

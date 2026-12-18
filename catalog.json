@@ -84,7 +84,17 @@
       "description": "Game profile page with skins after a few seconds",
       "version": "0.26.6",
       "download_url": "https://archive.org/download/decky-windows/GameInfo-v40.zip",
-      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/GAMEINFO.png"
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/GAMEINFO.png",
+      "download_versions": [
+        {
+          "version": "0.26.6",
+          "download_url": "https://archive.org/download/decky-windows/GameInfo-v40.zip"
+        },
+        {
+          "version": "0.26.3",
+          "download_url": "https://archive.org/download/decky-windows/GameInfo-v37.zip"
+        }
+      ]
     },
     {
       "id": 10,

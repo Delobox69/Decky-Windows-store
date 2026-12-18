@@ -103,7 +103,17 @@
       "description": "Windows settings from Decky",
       "version": "0.18.0",
       "download_url": "https://archive.org/download/decky-windows/WinConfig-0.18.0.zip",
-      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/Winconfig.png"
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/GAMEINFO.png",
+      "download_versions": [
+        {
+          "version": "0.18.0",
+          "download_url": "https://archive.org/download/decky-windows/WinConfig-0.18.0.zip"
+        },
+        {
+          "version": "0.17.1",
+          "download_url": "https://archive.org/download/decky-windows/WinConfig-0.17.1.zip"
+        }
+      ]
     },
     {
       "id": 11,

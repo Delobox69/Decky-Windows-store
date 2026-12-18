@@ -174,7 +174,6 @@ def copy_tree_contents(source, destination):
     shutil.copytree(source, destination, dirs_exist_ok=True)
 
 
-
 def build_cssloader_from_source(entry):
     """Build CSS Loader from upstream main when its latest plugin.json is newer than releases."""
     repo = entry["repository"]
@@ -246,6 +245,7 @@ def build_cssloader_from_source(entry):
             "downloads": 0
         }], packaged_manifest
 
+
 def build_steamgriddb_from_source(entry):
     """Reproduce SteamGridDB's own release bundle from its current main branch."""
     repo = entry["repository"]
@@ -257,7 +257,13 @@ def build_steamgriddb_from_source(entry):
              f"https://github.com/{repo}.git", str(checkout)],
             check=True
         )
-        subprocess.run(["pnpm", "install", "--frozen-lockfile"], cwd=checkout, check=True)
+
+        # SteamGridDB's repo can contain a pnpm-workspace.yaml without a packages field,
+        # which causes pnpm install to abort with ERR_PNPM_INVALID_WORKSPACE_CONFIGURATION.
+        ws_file = checkout / "pnpm-workspace.yaml"
+        if ws_file.exists() and "packages:" not in ws_file.read_text(encoding="utf-8"):
+            ws_file.unlink()
+        subprocess.run(["pnpm", "install", "--frozen-lockfile", "--ignore-workspace"], cwd=checkout, check=True)
         subprocess.run(["pnpm", "build"], cwd=checkout, check=True)
 
         manifest = json.loads((checkout / "plugin.json").read_text(encoding="utf-8"))
@@ -301,7 +307,6 @@ def build_steamgriddb_from_source(entry):
             "created": datetime.now(timezone.utc).isoformat(),
             "downloads": 0
         }], packaged_manifest
-
 
 
 def build_playtime_windows_compatible(entry):
@@ -389,6 +394,7 @@ def build_playtime_windows_compatible(entry):
             "downloads": 0
         }], packaged_manifest
 
+
 def direct_download_version(entry):
     """Create a store version from a user-supplied direct ZIP URL."""
     url = str(entry.get("download_url") or "").strip()
@@ -409,6 +415,7 @@ def direct_download_version(entry):
         "created": str(entry.get("created") or ""),
         "downloads": int(entry.get("downloads", 0))
     }], manifest
+
 
 def make_store_entry(entry, versions, manifest):
     if not versions or not manifest:

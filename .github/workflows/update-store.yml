@@ -40,7 +40,7 @@ jobs:
       - name: Set up pnpm for SteamGridDB source build
         uses: pnpm/action-setup@v4
         with:
-          version: "8.15.9"
+          version: "9"
 
       - name: Build catalog from upstream packages
         env:

@@ -141,6 +141,201 @@
       "version": "1.3.1",
       "download_url": "https://archive.org/download/decky-windows/GameLaunchTransition-1.3.1.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/GameLaunchTransition.png"
+    },
+    {
+      "id": 14,
+      "name": "Audio Loader Plus+",
+      "author": "DELOBO",
+      "description": "Background music, game-specific music (KHInsider), and custom interface sounds for Steam on Windows, with an integrated store.",
+      "version": "0.2.0",
+      "download_url": "https://archive.org/download/decky-windows/AudioLoaderPlus%2B_v0.2.0.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/audioloader.png",
+      "download_versions": [
+        {
+          "version": "0.2.0",
+          "download_url": "https://archive.org/download/decky-windows/AudioLoaderPlus%2B_v0.2.0.zip"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Decky Access",
+      "author": "DELOBO",
+      "description": "Direct access to your Decky plugins in the Quick Access Menu, with a dedicated entry under the "Friends" item in the left-hand menu.",
+      "version": "0.5.18",
+      "download_url": "https://archive.org/download/decky-windows/Decky-Access_0.5.18.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/deckyaccess.png",
+      "download_versions": [
+        {
+          "version": "0.5.18",
+          "download_url": "https://archive.org/download/decky-windows/Decky-Access_0.5.18.zip"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Focus Guard",
+      "author": "DELOBO",
+      "description": "Bring to the foreground any store/launcher windows that launch behind Steam or in a minimized state.",
+      "version": "0.2.0",
+      "download_url": "https://archive.org/download/decky-windows/FocusGuard_v0.2.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/FOCUS.png",
+      "download_versions": [
+        {
+          "version": "0.2.0",
+          "download_url": "https://archive.org/download/decky-windows/FocusGuard_v0.2.zip"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "GameTrailers Novedades",
+      "author": "Delobo",
+      "description": "GameTrailers videos in Steam News (Decky Loader)",
+      "version": "1.0.0",
+      "download_url": "https://archive.org/download/decky-windows/GameTrailers-v4.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/gametrailers.png",
+      "download_versions": [
+        {
+          "version": "1.0.0",
+          "download_url": "https://archive.org/download/decky-windows/GameTrailers-v4.zip"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "No-Steam Core",
+      "author": "DELOBO",
+      "description": "Add non-Steam games by specifying a name, executable, and parameters.",
+      "version": "0.1.0",
+      "download_url": "https://archive.org/download/decky-windows/No-Steam_Core_V0.1.0.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/no-steam.png",
+      "download_versions": [
+        {
+          "version": "0.1.0",
+          "download_url": "https://archive.org/download/decky-windows/No-Steam_Core_V0.1.0.zip"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Lossless Scaling",
+      "author": "DELOBO",
+      "description": "Locate LosslessScaling.exe (v3.2.2) and manage its settings without opening the program.",
+      "version": "0.1.0",
+      "download_url": "https://archive.org/download/decky-windows/Lossless-Scaling-Decky-v0.1.0.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/losslesscaling.png",
+      "download_versions": [
+        {
+          "version": "0.1.0",
+          "download_url": "https://archive.org/download/decky-windows/Lossless-Scaling-Decky-v0.1.0.zip"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "MediaPlayer",
+      "author": "DELOBO",
+      "description": "Video and music player",
+      "version": "0.8.0",
+      "download_url": "https://archive.org/download/decky-windows/MediaPlayer_0_8_0.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/Mediaplayer.png",
+      "download_versions": [
+        {
+          "version": "0.8.0",
+          "download_url": "https://archive.org/download/decky-windows/MediaPlayer_0_8_0.zip"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Ped Manager",
+      "author": "DELOBO",
+      "description": "Video game companion featuring trivia, messages, and visual customization.",
+      "version": "0.11.0",
+      "download_url": "https://archive.org/download/decky-windows/Ped-Manager-V0.11.0.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/PET.png",
+      "download_versions": [
+        {
+          "version": "0.11.0",
+          "download_url": "https://archive.org/download/decky-windows/Ped-Manager-V0.11.0.zip"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "MonitorWin",
+      "author": "DELOBO",
+      "description": "CPU, RAM, GPU, network and disks on Windows",
+      "version": "1.4.0",
+      "download_url": "https://archive.org/download/decky-windows/MonitorWin-v1.4.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/Monitor.png",
+      "download_versions": [
+        {
+          "version": "1.4.0",
+          "download_url": "https://archive.org/download/decky-windows/MonitorWin-v1.4.zip"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Power Menu Manager",
+      "author": "DELOBO",
+      "description": "Arrange and hide power menu options",
+      "version": "0.4.0",
+      "download_url": "https://archive.org/download/decky-windows/power-menu-manager-v0.4.0.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/powermenu.png",
+      "download_versions": [
+        {
+          "version": "0.4.0",
+          "download_url": "https://archive.org/download/decky-windows/power-menu-manager-v0.4.0.zip"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "RSS Novedades",
+      "author": "Delobo",
+      "description": "IGN news section for Steam (Decky Loader)",
+      "version": "0.4.5",
+      "download_url": "https://archive.org/download/decky-windows/RSS-Novedades-v11.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/ignfeed.png",
+      "download_versions": [
+        {
+          "version": "0.4.5",
+          "download_url": "https://archive.org/download/decky-windows/RSS-Novedades-v11.zip"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Super Background",
+      "author": "DELOBO",
+      "description": "Animated background (MP4/WebM/GIF), static (JPG/PNG) or animated effects (Violet Rain, Fire Dragon, About PS5, Play Games, Rainbow Heart, XMB, Rain, Four) for Steam Big Picture Home.",
+      "version": "1.5.0",
+      "download_url": "https://archive.org/download/decky-windows/Super-Background-v1.5.0.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/background.png",
+      "download_versions": [
+        {
+          "version": "1.5.0",
+          "download_url": "https://archive.org/download/decky-windows/Super-Background-v1.5.0.zip"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "WD Downloader",
+      "author": "Delobo",
+      "description": "Complete Steam browser download system, including an organizer by file type.",
+      "version": "0.7.2",
+      "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.7.2.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/downloader.png",
+      "download_versions": [
+        {
+          "version": "0.7.2",
+          "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.7.2.zip"
+        }
+      ]
     }
   ]
 }

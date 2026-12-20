@@ -252,10 +252,14 @@
       "name": "Ped Manager",
       "author": "DELOBO",
       "description": "Video game companion featuring trivia, messages, and visual customization.",
-      "version": "0.11.0",
-      "download_url": "https://archive.org/download/decky-windows/Ped-Manager-V0.11.0.zip",
+      "version": "0.13.0",
+      "download_url": "https://archive.org/download/decky-windows/Ped-Manager-V0_13_0.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/PET.png",
       "download_versions": [
+        {
+          "version": "0.13.0",
+          "download_url": "https://archive.org/download/decky-windows/Ped-Manager-V0_13_0.zip"
+        },
         {
           "version": "0.11.0",
           "download_url": "https://archive.org/download/decky-windows/Ped-Manager-V0.11.0.zip"

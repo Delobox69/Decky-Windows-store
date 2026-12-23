@@ -431,6 +431,21 @@
           "download_url": "https://archive.org/download/decky-windows/GameviewFX-v0.2.5.zip"
         }
       ]
+    },
+    {
+      "id": 32,
+      "name": "SuperEdit",
+      "author": "Delobo",
+      "description": "Comprehensive modifier for Big Picture; it is still in the BETA stage, and its installation is not yet recommended",
+      "version": "0.31.0",
+      "download_url": "https://archive.org/download/decky-windows/SuperEdit-v0_31.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/carruselfx.png",
+      "download_versions": [
+        {
+          "version": "0.31.0",
+          "download_url": "https://archive.org/download/decky-windows/SuperEdit-v0_31.zip"
+        }
+      ]
     }
   ]
 }

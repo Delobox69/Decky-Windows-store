@@ -103,7 +103,7 @@
       "description": "Windows settings from Decky",
       "version": "0.18.0",
       "download_url": "https://archive.org/download/decky-windows/WinConfig-0.18.0.zip",
-      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/GAMEINFO.png",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/Winconfig.png",
       "download_versions": [
         {
           "version": "0.18.0",
@@ -211,10 +211,14 @@
       "name": "No-Steam Core",
       "author": "DELOBO",
       "description": "Add non-Steam games by specifying a name, executable, and parameters.",
-      "version": "0.1.0",
-      "download_url": "https://archive.org/download/decky-windows/No-Steam_Core_V0.1.0.zip",
+      "version": "0.1.1",
+      "download_url": "https://archive.org/download/decky-windows/No-Steam-Core-v0.1.1.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/no-steam.png",
       "download_versions": [
+        {
+          "version": "0.1.1",
+          "download_url": "https://archive.org/download/decky-windows/No-Steam-Core-v0.1.1.zip"
+        },
         {
           "version": "0.1.0",
           "download_url": "https://archive.org/download/decky-windows/No-Steam_Core_V0.1.0.zip"
@@ -361,6 +365,66 @@
         {
           "version": "0.5.0",
           "download_url": "https://archive.org/download/decky-windows/decky-file-manager-0.5.0.zip"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Video Changer Plus+",
+      "author": "Delobo",
+      "description": "Change the startup, suspension, and throbber videos in Steam.",
+      "version": "1.0.3",
+      "download_url": "https://archive.org/download/decky-windows/Video-Changer-Plus-v1.0.3.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/video-change.png",
+      "download_versions": [
+        {
+          "version": "1.0.3",
+          "download_url": "https://archive.org/download/decky-windows/Video-Changer-Plus-v1.0.3.zip"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "No-Steam Info",
+      "author": "DELOBO",
+      "description": "RetroAchievements and IGDB for non-Steam games",
+      "version": "0.7.1",
+      "download_url": "https://archive.org/download/decky-windows/NoSteamInfo-V0.7.1.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/No-steam-info.png",
+      "download_versions": [
+        {
+          "version": "0.7.1",
+          "download_url": "https://archive.org/download/decky-windows/NoSteamInfo-V0.7.1.zip"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Notify Studio",
+      "author": "DELOBO",
+      "description": "Customize Steam notifications",
+      "version": "2.0.0",
+      "download_url": "https://archive.org/download/decky-windows/Notify-Studio-V2.0.0.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/notify-studio.png",
+      "download_versions": [
+        {
+          "version": "2.0.0",
+          "download_url": "https://archive.org/download/decky-windows/Notify-Studio-V2.0.0.zip"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Gameview FX",
+      "author": "DELOBO",
+      "description": "Animated effects in the background of the Steam gameview",
+      "version": "0.2.5",
+      "download_url": "https://archive.org/download/decky-windows/GameviewFX-v0.2.5.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/Gameviewfx.png",
+      "download_versions": [
+        {
+          "version": "0.2.5",
+          "download_url": "https://archive.org/download/decky-windows/GameviewFX-v0.2.5.zip"
         }
       ]
     }

@@ -73,9 +73,19 @@
       "name": "WebUnlocker",
       "author": "DELOBO",
       "description": "Unlock the browser in Steam",
-      "version": "1.1.0",
-      "download_url": "https://archive.org/download/decky-windows/WebUnlocker.zip",
+      "version": "1.2.0",
+      "download_url": "https://archive.org/download/decky-windows/WebUnlocker-v1.2.0.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/web-unlocker.png"
+      "download_versions": [
+        {
+          "version": "1.2.0",
+          "download_url": "https://archive.org/download/decky-windows/WebUnlocker-v1.2.0.zip"
+        },
+        {
+          "version": "1.1.0",
+          "download_url": "https://archive.org/download/decky-windows/WebUnlocker.zip"
+        }
+      ]
     },
     {
       "id": 9,

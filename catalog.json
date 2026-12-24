@@ -82,10 +82,14 @@
       "name": "GameInfo",
       "author": "DELOBO",
       "description": "Game profile page with skins after a few seconds",
-      "version": "0.27.0",
-      "download_url": "https://archive.org/download/decky-windows/GameInfo-v47.zip",
+      "version": "0.28.0",
+      "download_url": "https://archive.org/download/decky-windows/GameInfo-v48.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/GAMEINFO.png",
       "download_versions": [
+        {
+          "version": "0.28.0",
+          "download_url": "https://archive.org/download/decky-windows/GameInfo-v48.zip"
+        },
         {
           "version": "0.27.0",
           "download_url": "https://archive.org/download/decky-windows/GameInfo-v47.zip"
@@ -105,10 +109,14 @@
       "name": "WinConfig",
       "author": "DELOBO",
       "description": "Windows settings from Decky",
-      "version": "0.18.0",
-      "download_url": "https://archive.org/download/decky-windows/WinConfig-0.18.0.zip",
+      "version": "0.24.0",
+      "download_url": "https://archive.org/download/decky-windows/WinConfig-0.24.0.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/Winconfig.png",
       "download_versions": [
+        {
+          "version": "0.24.0",
+          "download_url": "https://archive.org/download/decky-windows/WinConfig-0.24.0.zip"
+        },
         {
           "version": "0.18.0",
           "download_url": "https://archive.org/download/decky-windows/WinConfig-0.18.0.zip"
@@ -166,10 +174,14 @@
       "name": "Decky Access",
       "author": "DELOBO",
       "description": "Direct access to your Decky plugins in the Quick Access Menu, with a dedicated entry under the Friends item in the left-hand menu.",
-      "version": "0.5.30",
-      "download_url": "https://archive.org/download/decky-windows/Decky-Access_0.5.30.zip",
+      "version": "0.5.32",
+      "download_url": "https://archive.org/download/decky-windows/Decky-Access_0.5.32.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/deckyaccess.png",
       "download_versions": [
+        {
+          "version": "0.5.32",
+          "download_url": "https://archive.org/download/decky-windows/Decky-Access_0.5.32.zip"
+        },
         {
           "version": "0.5.30",
           "download_url": "https://archive.org/download/decky-windows/Decky-Access_0.5.30.zip"
@@ -328,10 +340,14 @@
       "name": "Super Background",
       "author": "DELOBO",
       "description": "Animated background (MP4/WebM/GIF), static (JPG/PNG) or animated effects (Violet Rain, Fire Dragon, About PS5, Play Games, Rainbow Heart, XMB, Rain, Four) for Steam Big Picture Home.",
-      "version": "1.5.2",
-      "download_url": "https://archive.org/download/decky-windows/Super-Background-v1.5.2.zip",
+      "version": "1.5.3",
+      "download_url": "https://archive.org/download/decky-windows/Super-Background-v1.5.3.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/background.png",
       "download_versions": [
+        {
+          "version": "1.5.3",
+          "download_url": "https://archive.org/download/decky-windows/Super-Background-v1.5.3.zip"
+        },
         {
           "version": "1.5.2",
           "download_url": "https://archive.org/download/decky-windows/Super-Background-v1.5.2.zip"
@@ -351,10 +367,14 @@
       "name": "WD Downloader",
       "author": "Delobo",
       "description": "Complete Steam browser download system, including an organizer by file type.",
-      "version": "0.7.2",
-      "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.7.2.zip",
+      "version": "0.9.2",
+      "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.9.2.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/downloader.png",
       "download_versions": [
+        {
+          "version": "0.9.2",
+          "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.9.2.zip"
+        },
         {
           "version": "0.7.2",
           "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.7.2.zip"
@@ -441,10 +461,14 @@
       "name": "SuperEdit",
       "author": "Delobo",
       "description": "Comprehensive modifier for Big Picture; it is still in the BETA stage, and its installation is not yet recommended",
-      "version": "0.31.0",
-      "download_url": "https://archive.org/download/decky-windows/SuperEdit-v0_31.zip",
+      "version": "1.0.0",
+      "download_url": "https://archive.org/download/decky-windows/SuperEdit-v1_0.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/carruselfx.png",
       "download_versions": [
+        {
+          "version": "1.0.0",
+          "download_url": "https://archive.org/download/decky-windows/SuperEdit-v1_0.zip"
+        }
         {
           "version": "0.31.0",
           "download_url": "https://archive.org/download/decky-windows/SuperEdit-v0_31.zip"

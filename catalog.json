@@ -488,6 +488,21 @@
           "download_url": "https://archive.org/download/decky-windows/SuperEdit-v0_31.zip"
         }
       ]
+    },
+    {
+      "id": 33,
+      "name": "Skins panel de control",
+      "author": "Community port (based on Panel de Control by Hooandee)",
+      "description": "Runs the Hooandee theme extension without Panel de Control of windows.",
+      "version": "0.3.0",
+      "download_url": "https://archive.org/download/decky-windows/Skins-panel-de-control-v0.3.0.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/panel-de-control.png",
+      "download_versions": [
+        {
+          "version": "0.3.0",
+          "download_url": "https://archive.org/download/decky-windows/Skins-panel-de-control-v0.3.0.zip"
+        }
+      ]
     }
   ]
 }

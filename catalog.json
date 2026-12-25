@@ -305,10 +305,14 @@
       "name": "MonitorWin",
       "author": "DELOBO",
       "description": "CPU, RAM, GPU, network and disks on Windows",
-      "version": "1.4.0",
-      "download_url": "https://archive.org/download/decky-windows/MonitorWin-v1.4.zip",
+      "version": "1.5.0",
+      "download_url": "https://archive.org/download/decky-windows/MonitorWin-v1.5.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/Monitor.png",
       "download_versions": [
+        {
+          "version": "1.5.0",
+          "download_url": "https://archive.org/download/decky-windows/MonitorWin-v1.5.zip"
+        },
         {
           "version": "1.4.0",
           "download_url": "https://archive.org/download/decky-windows/MonitorWin-v1.4.zip"

@@ -185,12 +185,12 @@
       "author": "DELOBO",
       "description": "Direct access to your Decky plugins in the Quick Access Menu, with a dedicated entry under the Friends item in the left-hand menu.",
       "version": "0.5.35",
-      "download_url": "https://archive.org/download/decky-windows/Decky-Access_0.5.35.zip",
+      "download_url": "https://archive.org/download/decky-windows/Decky-Access_V0.5.35.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/deckyaccess.png",
       "download_versions": [
         {
           "version": "0.5.35",
-          "download_url": "https://archive.org/download/decky-windows/Decky-Access_0.5.35.zip"
+          "download_url": "https://archive.org/download/decky-windows/Decky-Access_V0.5.35.zip"
         },
         {
           "version": "0.5.32",

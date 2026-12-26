@@ -184,10 +184,14 @@
       "name": "Decky Access",
       "author": "DELOBO",
       "description": "Direct access to your Decky plugins in the Quick Access Menu, with a dedicated entry under the Friends item in the left-hand menu.",
-      "version": "0.5.32",
-      "download_url": "https://archive.org/download/decky-windows/Decky-Access_0.5.32.zip",
+      "version": "0.5.35",
+      "download_url": "https://archive.org/download/decky-windows/Decky-Access_0.5.35.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/deckyaccess.png",
       "download_versions": [
+        {
+          "version": "0.5.35",
+          "download_url": "https://archive.org/download/decky-windows/Decky-Access_0.5.35.zip"
+        },
         {
           "version": "0.5.32",
           "download_url": "https://archive.org/download/decky-windows/Decky-Access_0.5.32.zip"
@@ -381,10 +385,14 @@
       "name": "WD Downloader",
       "author": "Delobo",
       "description": "Complete Steam browser download system, including an organizer by file type.",
-      "version": "0.9.2",
-      "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.9.2.zip",
+      "version": "0.10.0",
+      "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.10.0.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/downloader.png",
       "download_versions": [
+        {
+          "version": "0.10.0",
+          "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.10.0.zip"
+        },
         {
           "version": "0.9.2",
           "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.9.2.zip"

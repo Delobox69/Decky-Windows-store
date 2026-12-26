@@ -358,10 +358,14 @@
       "name": "Super Background",
       "author": "DELOBO",
       "description": "Animated background (MP4/WebM/GIF), static (JPG/PNG) or animated effects (Violet Rain, Fire Dragon, About PS5, Play Games, Rainbow Heart, XMB, Rain, Four) for Steam Big Picture Home.",
-      "version": "1.5.3",
-      "download_url": "https://archive.org/download/decky-windows/Super-Background-v1.5.3.zip",
+      "version": "1.5.4",
+      "download_url": "https://archive.org/download/decky-windows/Super-Background-v1.5.4.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/background.png",
       "download_versions": [
+        {
+          "version": "1.5.4",
+          "download_url": "https://archive.org/download/decky-windows/Super-Background-v1.5.4.zip"
+        },
         {
           "version": "1.5.3",
           "download_url": "https://archive.org/download/decky-windows/Super-Background-v1.5.3.zip"

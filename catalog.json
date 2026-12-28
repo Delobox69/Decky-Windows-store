@@ -119,10 +119,14 @@
       "name": "WinConfig",
       "author": "DELOBO",
       "description": "Windows settings from Decky",
-      "version": "0.24.0",
-      "download_url": "https://archive.org/download/decky-windows/WinConfig-0.24.0.zip",
+      "version": "0.27.0",
+      "download_url": "https://archive.org/download/decky-windows/WinConfig-0.27.0.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/Winconfig.png",
       "download_versions": [
+        {
+          "version": "0.27.0",
+          "download_url": "https://archive.org/download/decky-windows/WinConfig-0.27.0.zip"
+        },
         {
           "version": "0.24.0",
           "download_url": "https://archive.org/download/decky-windows/WinConfig-0.24.0.zip"

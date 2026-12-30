@@ -397,10 +397,14 @@
       "name": "WD Downloader",
       "author": "Delobo",
       "description": "Complete Steam browser download system, including an organizer by file type.",
-      "version": "0.11.3",
-      "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.11.3.zip",
+      "version": "0.11.5",
+      "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.11.5.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/downloader.png",
       "download_versions": [
+        {
+          "version": "0.11.5",
+          "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.11.5.zip"
+        },
         {
           "version": "0.11.3",
           "download_url": "https://archive.org/download/decky-windows/WD-Downloader-v0.11.3.zip"

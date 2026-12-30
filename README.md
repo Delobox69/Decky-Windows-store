@@ -37,7 +37,13 @@ No he ejecutado estos plugins en tu PC. La compatibilidad puede variar según la
 
    `https://delobox69.github.io/Decky-Windows-store/artifacts/`
 
-5. Para configurar Decky hace falta desplegar también `worker.js` como Cloudflare Worker. Ese Worker responde al preflight CORS de `X-Decky-Version` y al endpoint `/versions`. **Todavía no hay una URL de Worker desplegada**, así que no configures una URL inventada en Decky.
+5. Despliega `worker.js` como Cloudflare Worker y configura la URL real del Worker en Decky.
+6. Para activar el contador real de descargas, crea un namespace de **Workers KV** en Cloudflare y añádelo al Worker en **Settings → Bindings → Add → KV namespace**:
+   - Variable name: `DOWNLOAD_COUNTS`
+   - KV namespace: el namespace que acabas de crear.
+7. Guarda los cambios y vuelve a desplegar el Worker. Cuando el binding está activo, la tienda muestra el total de descargas registradas por el Worker y los ZIP se sirven mediante redirecciones que incrementan ese contador.
+
+El contador empieza en cero al activarlo; no importa automáticamente las descargas históricas de GitHub. Se cuenta cada solicitud GET que llega al enlace de descarga del Worker, no se verifica que el cliente haya terminado de guardar el ZIP.
 
 ## Añadir plugins propios
 

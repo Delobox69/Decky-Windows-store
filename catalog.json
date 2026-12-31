@@ -432,10 +432,14 @@
       "name": "File Manager",
       "author": "Delobox69",
       "description": "File manager with navigation for remote control and keyboard, trash bin, support for other drives, SMB, and a full web-based management interface.",
-      "version": "0.5.0",
-      "download_url": "https://archive.org/download/decky-windows/decky-file-manager-0.5.0.zip",
+      "version": "0.6.0",
+      "download_url": "https://archive.org/download/decky-windows/decky-file-manager-0.6.0.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/filemanager.png",
       "download_versions": [
+        {
+          "version": "0.6.0",
+          "download_url": "https://archive.org/download/decky-windows/decky-file-manager-0.6.0.zip"
+        },
         {
           "version": "0.5.0",
           "download_url": "https://archive.org/download/decky-windows/decky-file-manager-0.5.0.zip"

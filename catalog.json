@@ -573,12 +573,12 @@
       "author": "Delobo",
       "description": "Limit your FPS, stabilize frame times for each game, and monitor your PC's temperatures and usage using RivaTuner.",
       "version": "0.5.4",
-      "download_url": "https://archive.org/download/decky-windows/RivaDeck-v0_5_4.zip",
+      "download_url": "https://archive.org/download/decky-windows/RivaDeck-v0.5.4.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/rivadeck.png",
       "download_versions": [
         {
           "version": "0.5.4",
-          "download_url": "https://archive.org/download/decky-windows/RivaDeck-v0_5_4.zip"
+          "download_url": "https://archive.org/download/decky-windows/RivaDeck-v0.5.4.zip"
         }
       ]
     }

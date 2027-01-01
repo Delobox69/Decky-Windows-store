@@ -119,10 +119,14 @@
       "name": "WinConfig",
       "author": "DELOBO",
       "description": "Windows settings from Decky",
-      "version": "0.35.0",
-      "download_url": "https://archive.org/download/decky-windows/WinConfig-0.35.0.zip",
+      "version": "0.36.0",
+      "download_url": "https://archive.org/download/decky-windows/WinConfig-0_36_0.zip",
       "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/Winconfig.png",
       "download_versions": [
+        {
+          "version": "0.36.0",
+          "download_url": "https://archive.org/download/decky-windows/WinConfig-0_36_0.zip"
+        },
         {
           "version": "0.35.0",
           "download_url": "https://archive.org/download/decky-windows/WinConfig-0.35.0.zip"
@@ -560,6 +564,21 @@
         {
           "version": "0.1.3",
           "download_url": "https://archive.org/download/decky-windows/ScreensaverManager-v0.1.3.zip"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "RivaDeck",
+      "author": "Delobo",
+      "description": "Limit your FPS, stabilize frame times for each game, and monitor your PC's temperatures and usage using RivaTuner.",
+      "version": "0.5.4",
+      "download_url": "https://archive.org/download/decky-windows/RivaDeck-v0_5_4.zip",
+      "image_url": "https://mundooagmex.neocities.org/deckyplugins/web-unlocker/rivadeck.png",
+      "download_versions": [
+        {
+          "version": "0.5.4",
+          "download_url": "https://archive.org/download/decky-windows/RivaDeck-v0_5_4.zip"
         }
       ]
     }
